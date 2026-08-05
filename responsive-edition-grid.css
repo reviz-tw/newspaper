@@ -20,6 +20,9 @@
 #newspaper .story--row-3.story--with-image figure img { aspect-ratio: 1.85; }
 #newspaper .story--without-image { padding-top: .2rem; }
 #newspaper .story-copy > :first-child { margin-top: 0; }
+#newspaper .analysis-note { margin: 1rem 0; padding: .75rem .9rem; border-left: 3px solid var(--accent); background: #eeece3; color: #353630; font-size: .88rem; line-height: 1.65; max-width: 42rem; }
+#newspaper .analysis-note p { margin: 0 0 .25rem; color: var(--accent); font-size: .68rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+#newspaper .analysis-note div { max-width: 40rem; }
 #newspaper .news-section { grid-column: 1 / -1; margin: 0 0 2rem; border-top: 2px solid var(--ink); }
 #newspaper .news-section > h2 { margin: .45rem 0 .9rem; font: 700 .76rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
 #newspaper .section-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px 32px; align-items: start; }

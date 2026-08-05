@@ -30,7 +30,7 @@ story: id, section, importance (0–100), headline, summary, publishedAt, source
 source: name, url (http/https)
 ```
 
-可選欄位包含 `layout`、`dek`、`status`、`imageUrl`、`imageCaption`、`perspectives` 與 `relatedStoryIds`。有可信原始首圖時，請提供 `imageUrl` 和 `imageCaption`；不可編造圖片。頭條會優先顯示首圖，其餘文章則以固定的編輯節奏選擇部分首圖呈現，無圖文章不會產生空白預留。狀態只接受 `confirmed`、`developing`、`disputed`、`allegation`、`analysis`。完整結構與可直接測試的資料請看 `sample-edition.json`。
+可選欄位包含 `layout`、`dek`、`analysis`（也相容中文欄位 `評論`）、`status`、`imageUrl`、`imageCaption`、`perspectives` 與 `relatedStoryIds`。`analysis` 會以「編輯觀察」獨立呈現，必須清楚區分推論與原始報導事實。有可信原始首圖時，請提供 `imageUrl` 和 `imageCaption`；不可編造圖片。頭條會優先顯示首圖，其餘文章則以固定的編輯節奏選擇部分首圖呈現，無圖文章不會產生空白預留。狀態只接受 `confirmed`、`developing`、`disputed`、`allegation`、`analysis`。完整結構與可直接測試的資料請看 `sample-edition.json`。
 
 未知欄位會被安全忽略。URL 錯誤、缺少必要欄位、或無法解析的 JSON 都會顯示可理解的錯誤，不會破壞既有版面。
 
