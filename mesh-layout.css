@@ -1,0 +1,27 @@
+/* Compact asymmetric columns: an original implementation of a newspaper front page. */
+@media (min-width: 801px) {
+  .lead-story { grid-template-columns: 1fr 1.85fr 1.12fr; gap: 0 1.5rem; padding: 1.4rem 0 1.7rem; }
+  .lead-story > .story { grid-column: 2; margin: 0; }
+  .main-grid { grid-template-columns: 1fr 1.85fr 1.12fr; gap: 0 1.5rem; margin-top: 0; }
+  .main-grid .story,
+  .main-grid .story.major,
+  .main-grid .story.layout-wide,
+  .main-grid .story.layout-narrow,
+  .main-grid .story.layout-tall,
+  .main-grid .story.layout-offset { grid-column: auto; }
+  .main-grid .story:nth-child(3n+2) { border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); padding-left: 1.5rem; padding-right: 1.5rem; }
+  .main-grid .story:nth-child(3n+1) { grid-column: 1; }
+  .main-grid .story:nth-child(3n+2) { grid-column: 2; }
+  .main-grid .story:nth-child(3n) { grid-column: 3; }
+  .main-grid .story.major { grid-column: 2; }
+  .main-grid .story.major + .story { grid-column: 3; }
+  .main-grid .story.major ~ .story { align-self: start; }
+  .briefing-grid { grid-template-columns: repeat(3, 1fr); gap: 0 1.5rem; }
+}
+.getting-started { max-width: 880px; margin: 2.3rem auto 3rem; padding: 1.4rem 0 1.7rem; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.getting-started h2 { font-size: clamp(2rem, 4vw, 3.25rem); margin: .2rem 0 .65rem; }
+.getting-started > p:not(.section-label) { margin: 0; max-width: 48rem; font-size: 1rem; line-height: 1.65; }
+.getting-started ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; padding: 1rem 0 0; margin: 0; list-style-position: inside; border-top: 1px solid var(--rule); }
+.getting-started li { padding: .3rem 0; font-size: .88rem; }
+.getting-started .primary-button { margin-top: 1rem; }
+@media (max-width: 800px) { .getting-started { margin: 1.7rem 0 2.5rem; }.getting-started ol { grid-template-columns: 1fr; gap: .2rem; } }
