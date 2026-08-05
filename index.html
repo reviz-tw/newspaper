@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="THE FIELD EDITION — 你的個人新聞版">
+  <title>THE FIELD EDITION</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#newspaper">跳至新聞內容</a>
+  <div class="paper-shell">
+    <header class="masthead" aria-label="報紙版頭">
+      <div class="utility-row"><p id="edition-meta">載入中</p><div class="header-actions"><button id="remake-btn" class="text-button">重新製作</button><button id="print-btn" class="text-button" aria-label="列印或儲存為 PDF">列印／儲存 PDF</button></div></div>
+      <div class="title-row"><div><p class="kicker">獨立編輯選讀</p><h1>THE FIELD EDITION</h1><p class="subtitle">你的個人新聞版</p></div><p id="preference-summary" class="preference-summary"></p></div>
+      <p id="edition-note" class="edition-note"></p>
+    </header>
+    <main id="newspaper" tabindex="-1">
+      <section id="lead-area" aria-label="主頭條"></section>
+      <section id="main-grid" class="main-grid" aria-label="新聞報導"></section>
+      <section id="briefing-area" class="briefing-area" aria-label="Briefing 快訊"></section>
+    </main>
+  </div>
+  <aside id="toast" class="toast" role="status" aria-live="polite"></aside>
+  <button id="maker-button" class="maker-button" aria-haspopup="dialog" aria-controls="maker-dialog">製作我的報紙 <span aria-hidden="true">↗</span></button>
+
+  <div id="dialog-backdrop" class="dialog-backdrop" hidden></div>
+  <section id="maker-dialog" class="maker-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" hidden>
+    <header class="dialog-header"><div><p class="eyebrow">THE FIELD EDITION</p><h2 id="dialog-title">製作我的報紙</h2></div><button id="close-dialog" class="icon-button" aria-label="關閉製作面板">×</button></header>
+    <div class="tabs" role="tablist" aria-label="製作面板分頁">
+      <button role="tab" aria-selected="true" aria-controls="prompt-panel" id="prompt-tab">取得 JSON</button>
+      <button role="tab" aria-selected="false" aria-controls="paste-panel" id="paste-tab">貼上 JSON</button>
+      <button role="tab" aria-selected="false" aria-controls="editions-panel" id="editions-tab">我的版次</button>
+    </div>
+    <div class="dialog-body">
+      <section id="prompt-panel" role="tabpanel" aria-labelledby="prompt-tab">
+        <p>在可使用 Mesh MCP 的 LLM 或 Codex 對話中貼上這段指令。本站不會、也不能直接連接 Mesh MCP。</p>
+        <fieldset><legend>本版偏好</legend><div id="preference-chips" class="chips"></div></fieldset>
+        <label for="llm-prompt">可複製指令</label><textarea id="llm-prompt" class="prompt-box" readonly></textarea><button id="copy-prompt" class="primary-button">複製指令</button>
+      </section>
+      <section id="paste-panel" role="tabpanel" aria-labelledby="paste-tab" hidden>
+        <p>貼入 LLM 輸出的 JSON。資料只會在你的瀏覽器中處理與保存。</p><label for="json-input">Edition JSON</label><textarea id="json-input" class="json-input" spellcheck="false" placeholder="在此貼上合法 JSON…"></textarea><div id="validation-message" class="validation-message" role="status" aria-live="polite"></div><div class="button-row"><button id="generate-btn" class="primary-button">貼上並生成</button><button id="load-sample-btn" class="secondary-button">載入範例</button><button id="clear-btn" class="secondary-button">清除</button><button id="download-btn" class="secondary-button">下載目前 JSON</button></div></section>
+      <section id="editions-panel" role="tabpanel" aria-labelledby="editions-tab" hidden><p>最近 10 份版次只留在目前瀏覽器的 localStorage。</p><div id="saved-editions" class="saved-editions"></div></section>
+    </div>
+  </section>
+  <script src="app.js"></script>
+</body>
+</html>
