@@ -43,13 +43,13 @@ function render(data){
  document.title=`${ed.editionName||'個人版'} · THE FIELD EDITION`;
  $('#edition-meta').textContent=`${formatDate(ed.date)} · ${ed.editionName||'未命名版'} · 最後生成 ${formatDate(ed.generatedAt)}`;
  $('.subtitle').textContent=ed.subtitle||'你的個人新聞版'; $('#preference-summary').textContent=`本版關注：${(ed.preferences||[]).join('、')}`; $('#edition-note').textContent=ed.note||'';
- const lead=stories.find(s=>s.importance>=90)||stories[0], remaining=stories.filter(s=>s!==lead), plan=rowPlan(remaining.length,`${ed.date||''}${ed.editionName||''}`), hasSidebar=false;
+ const lead=stories.find(s=>s.importance>=90)||stories[0], remaining=stories.filter(s=>s!==lead), hasSidebar=false;
  $('#newspaper').className=`edition-grid ${hasSidebar?'has-sidebar':'no-sidebar'}`;
  $('#lead-area').className='lead-area';
  $('#lead-area').innerHTML=lead?storyMarkup(lead,'lead','',0):'';
- let index=0;
+ const sections=remaining.reduce((groups,story)=>{const key=story.section||'News';(groups.get(key)||groups.set(key,[]).get(key)).push(story);return groups;},new Map());
  let position=1;
- $('#main-grid').innerHTML=plan.flatMap(size=>remaining.slice(index,index+=size).map(s=>storyMarkup(s,s.importance>=75?'feature':s.importance<50?'brief':'standard',size,position++))).join('');
+ $('#main-grid').innerHTML=[...sections].map(([section,items],sectionIndex)=>{let index=0;const plan=rowPlan(items.length,`${ed.date||''}${ed.editionName||''}${section}`);const cards=plan.flatMap(size=>items.slice(index,index+=size).map(s=>storyMarkup(s,s.importance>=75?'feature':s.importance<50?'brief':'standard',size,position++))).join('');return `<section class="news-section" aria-labelledby="section-${sectionIndex}"><h2 id="section-${sectionIndex}">${escapeHTML(section)}</h2><div class="section-grid">${cards}</div></section>`;}).join('');
  $('#briefing-area').innerHTML='';
  document.querySelectorAll('.perspective-toggle').forEach(b=>b.addEventListener('click',()=>{const p=b.nextElementSibling, open=p.hidden;p.hidden=!open;b.setAttribute('aria-expanded',String(open));}));
 }
