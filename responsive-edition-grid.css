@@ -36,6 +36,11 @@
   #newspaper.no-sidebar .main-grid .story--feature { grid-column: span 6 !important; }
   #newspaper.no-sidebar .main-grid .story--standard { grid-column: span 4 !important; }
   #newspaper.no-sidebar .main-grid .story--brief { grid-column: span 3 !important; }
+  /* Every planned row fills all 12 columns: 3 cards × 4, 4 cards × 3, or a 2-card tail. */
+  #newspaper.no-sidebar .main-grid .story--row-4 { grid-column: span 3 !important; }
+  #newspaper.no-sidebar .main-grid .story--row-3 { grid-column: span 4 !important; }
+  #newspaper.no-sidebar .main-grid .story--row-2 { grid-column: span 6 !important; }
+  #newspaper.no-sidebar .main-grid .story--row-1 { grid-column: span 12 !important; }
 }
 @media (max-width: 960px) {
   #newspaper.edition-grid { gap: 24px; }

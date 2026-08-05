@@ -15,23 +15,34 @@ function editorialVariation(story){
  if((story.summary?.length||0)>150) return seed%2?'layout-wide':'layout-tall';
  return ['layout-narrow','layout-tall','layout-offset','layout-wide'][seed%4];
 }
-function storyMarkup(story, type='normal'){
+function storyMarkup(story, type='normal', rowSize=''){
  const img=validUrl(story.imageUrl)?`<figure><img src="${escapeHTML(story.imageUrl)}" alt="${escapeHTML(story.imageCaption||story.headline)}" loading="lazy">${story.imageCaption?`<figcaption class="image-caption">${escapeHTML(story.imageCaption)}</figcaption>`:''}</figure>`:'';
  const pers=(story.perspectives||[]).filter(p=>p.view).map(p=>`<li><strong>${escapeHTML(p.source||'觀點')}</strong>：${escapeHTML(p.view)} ${validUrl(p.url)?`<a href="${escapeHTML(p.url)}" target="_blank" rel="noopener noreferrer">原文</a>`:''}</li>`).join('');
  const details=pers?`<button class="perspective-toggle" aria-expanded="false">報導角度與來源</button><div class="perspectives" hidden><strong>不同報導角度</strong><ul>${pers}</ul></div>`:'';
- return `<article class="story story--${type} ${type==='normal'||type==='major'?editorialVariation(story):''}" data-id="${escapeHTML(story.id)}">${img}<p class="section-label">${escapeHTML(story.section||'News')}</p><h2 class="headline">${escapeHTML(story.headline)}</h2>${story.dek?`<p class="dek">${escapeHTML(story.dek)}</p>`:''}<p class="summary">${escapeHTML(story.summary)}</p><p class="byline">來源：${sourceLinks(story.sources)}　${formatDate(story.publishedAt)}${STATUS[story.status]?` <span class="status">${STATUS[story.status]}</span>`:''}</p>${details}</article>`;
+ return `<article class="story story--${type} ${rowSize?`story--row-${rowSize}`:''} ${type==='normal'||type==='major'?editorialVariation(story):''}" data-id="${escapeHTML(story.id)}">${img}<p class="section-label">${escapeHTML(story.section||'News')}</p><h2 class="headline">${escapeHTML(story.headline)}</h2>${story.dek?`<p class="dek">${escapeHTML(story.dek)}</p>`:''}<p class="summary">${escapeHTML(story.summary)}</p><p class="byline">來源：${sourceLinks(story.sources)}　${formatDate(story.publishedAt)}${STATUS[story.status]?` <span class="status">${STATUS[story.status]}</span>`:''}</p>${details}</article>`;
+}
+function rowPlan(count, seedText=''){
+ let seed=[...seedText].reduce((n,char)=>((n*33)+char.charCodeAt(0))>>>0, count), remaining=count, rows=[];
+ while(remaining>0){
+   if(remaining<=4){rows.push(remaining);break;}
+   const canUseFour=remaining-4===0||remaining-4>=3;
+   const size=canUseFour&&(seed=(seed*1664525+1013904223)>>>0)%2===0?4:3;
+   rows.push(size); remaining-=size;
+ }
+ return rows;
 }
 function render(data){
  currentEdition=data; const ed=data.edition, stories=[...data.stories].sort((a,b)=>b.importance-a.importance);
  document.title=`${ed.editionName||'個人版'} · THE FIELD EDITION`;
  $('#edition-meta').textContent=`${formatDate(ed.date)} · ${ed.editionName||'未命名版'} · 最後生成 ${formatDate(ed.generatedAt)}`;
  $('.subtitle').textContent=ed.subtitle||'你的個人新聞版'; $('#preference-summary').textContent=`本版關注：${(ed.preferences||[]).join('、')}`; $('#edition-note').textContent=ed.note||'';
- const lead=stories.find(s=>s.importance>=90)||stories[0], main=stories.filter(s=>s!==lead&&s.importance>=50), brief=stories.filter(s=>s!==lead&&s.importance<50), hasSidebar=brief.length>0;
+ const lead=stories.find(s=>s.importance>=90)||stories[0], remaining=stories.filter(s=>s!==lead), plan=rowPlan(remaining.length,`${ed.date||''}${ed.editionName||''}`), hasSidebar=false;
  $('#newspaper').className=`edition-grid ${hasSidebar?'has-sidebar':'no-sidebar'}`;
  $('#lead-area').className='lead-area';
  $('#lead-area').innerHTML=lead?storyMarkup(lead,'lead'):'';
- $('#main-grid').innerHTML=main.map(s=>storyMarkup(s,s.importance>=75?'feature':'standard')).join('');
- $('#briefing-area').innerHTML=hasSidebar?`<h2>Briefing <span>／快訊</span></h2><div class="briefing-grid">${brief.map(s=>storyMarkup(s,'brief')).join('')}</div>`:'';
+ let index=0;
+ $('#main-grid').innerHTML=plan.flatMap(size=>remaining.slice(index,index+=size).map(s=>storyMarkup(s,s.importance>=75?'feature':s.importance<50?'brief':'standard',size))).join('');
+ $('#briefing-area').innerHTML='';
  document.querySelectorAll('.perspective-toggle').forEach(b=>b.addEventListener('click',()=>{const p=b.nextElementSibling, open=p.hidden;p.hidden=!open;b.setAttribute('aria-expanded',String(open));}));
 }
 function renderGuide(){
