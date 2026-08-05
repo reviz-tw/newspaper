@@ -19,25 +19,29 @@ function storyMarkup(story, type='normal'){
  const img=validUrl(story.imageUrl)?`<figure><img src="${escapeHTML(story.imageUrl)}" alt="${escapeHTML(story.imageCaption||story.headline)}" loading="lazy">${story.imageCaption?`<figcaption class="image-caption">${escapeHTML(story.imageCaption)}</figcaption>`:''}</figure>`:'';
  const pers=(story.perspectives||[]).filter(p=>p.view).map(p=>`<li><strong>${escapeHTML(p.source||'觀點')}</strong>：${escapeHTML(p.view)} ${validUrl(p.url)?`<a href="${escapeHTML(p.url)}" target="_blank" rel="noopener noreferrer">原文</a>`:''}</li>`).join('');
  const details=pers?`<button class="perspective-toggle" aria-expanded="false">報導角度與來源</button><div class="perspectives" hidden><strong>不同報導角度</strong><ul>${pers}</ul></div>`:'';
- return `<article class="story ${type} ${type==='normal'||type==='major'?editorialVariation(story):''}" data-id="${escapeHTML(story.id)}">${img}<p class="section-label">${escapeHTML(story.section||'News')}</p><h2 class="headline">${escapeHTML(story.headline)}</h2>${story.dek?`<p class="dek">${escapeHTML(story.dek)}</p>`:''}<p class="summary">${escapeHTML(story.summary)}</p><p class="byline">來源：${sourceLinks(story.sources)}　${formatDate(story.publishedAt)}${STATUS[story.status]?` <span class="status">${STATUS[story.status]}</span>`:''}</p>${details}</article>`;
+ return `<article class="story story--${type} ${type==='normal'||type==='major'?editorialVariation(story):''}" data-id="${escapeHTML(story.id)}">${img}<p class="section-label">${escapeHTML(story.section||'News')}</p><h2 class="headline">${escapeHTML(story.headline)}</h2>${story.dek?`<p class="dek">${escapeHTML(story.dek)}</p>`:''}<p class="summary">${escapeHTML(story.summary)}</p><p class="byline">來源：${sourceLinks(story.sources)}　${formatDate(story.publishedAt)}${STATUS[story.status]?` <span class="status">${STATUS[story.status]}</span>`:''}</p>${details}</article>`;
 }
 function render(data){
  currentEdition=data; const ed=data.edition, stories=[...data.stories].sort((a,b)=>b.importance-a.importance);
  document.title=`${ed.editionName||'個人版'} · THE FIELD EDITION`;
  $('#edition-meta').textContent=`${formatDate(ed.date)} · ${ed.editionName||'未命名版'} · 最後生成 ${formatDate(ed.generatedAt)}`;
  $('.subtitle').textContent=ed.subtitle||'你的個人新聞版'; $('#preference-summary').textContent=`本版關注：${(ed.preferences||[]).join('、')}`; $('#edition-note').textContent=ed.note||'';
- const lead=stories.find(s=>s.importance>=90)||stories[0], main=stories.filter(s=>s!==lead&&s.importance>=50), brief=stories.filter(s=>s!==lead&&s.importance<50);
- $('#lead-area').innerHTML=lead?`<div class="lead-story">${storyMarkup(lead,'lead')}</div>`:'';
- $('#main-grid').innerHTML=main.map(s=>storyMarkup(s,s.importance>=75?'major':'normal')).join('');
- $('#briefing-area').innerHTML=brief.length?`<h2>Briefing <span>／快訊</span></h2><div class="briefing-grid">${brief.map(s=>storyMarkup(s,'brief')).join('')}</div>`:'';
+ const lead=stories.find(s=>s.importance>=90)||stories[0], main=stories.filter(s=>s!==lead&&s.importance>=50), brief=stories.filter(s=>s!==lead&&s.importance<50), hasSidebar=brief.length>0;
+ $('#newspaper').className=`edition-grid ${hasSidebar?'has-sidebar':'no-sidebar'}`;
+ $('#lead-area').className='lead-area';
+ $('#lead-area').innerHTML=lead?storyMarkup(lead,'lead'):'';
+ $('#main-grid').innerHTML=main.map(s=>storyMarkup(s,s.importance>=75?'feature':'standard')).join('');
+ $('#briefing-area').innerHTML=hasSidebar?`<h2>Briefing <span>／快訊</span></h2><div class="briefing-grid">${brief.map(s=>storyMarkup(s,'brief')).join('')}</div>`:'';
  document.querySelectorAll('.perspective-toggle').forEach(b=>b.addEventListener('click',()=>{const p=b.nextElementSibling, open=p.hidden;p.hidden=!open;b.setAttribute('aria-expanded',String(open));}));
 }
 function renderGuide(){
+ $('#newspaper').className='edition-grid no-sidebar';
  document.title='THE FIELD EDITION';
  $('#edition-meta').textContent='等待你的第一份版次';
  $('.subtitle').textContent='你的個人新聞版';
  $('#preference-summary').textContent='資料只在你的瀏覽器中處理與保存';
  $('#edition-note').textContent='本站不直接連接 Mesh MCP、LLM API 或任何私密金鑰。';
+ $('#lead-area').className='lead-area';
  $('#lead-area').innerHTML=`<section class="getting-started" aria-labelledby="getting-started-title"><p class="section-label">開始製作</p><h2 id="getting-started-title">如何製作我的報紙</h2><p>先在支援 Mesh MCP 的 LLM 或 Codex 對話取得新聞 JSON，再貼回這裡。每一份新聞版都由你提供的資料生成。</p><ol><li><strong>取得指令：</strong>點選右下角「製作我的報紙」，在「取得 JSON」選擇偏好並複製指令。</li><li><strong>取得新聞：</strong>把指令貼到可使用 Mesh MCP 的 LLM／Codex 對話，讓它只輸出 JSON。</li><li><strong>貼上生成：</strong>回到「貼上 JSON」，貼入內容並按「貼上並生成」。系統會先驗證欄位與連結。</li></ol><button id="guide-start-btn" class="primary-button">開始製作我的報紙</button></section>`;
  $('#main-grid').innerHTML=''; $('#briefing-area').innerHTML='';
  $('#guide-start-btn').onclick=()=>openDialog('prompt');

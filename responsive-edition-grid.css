@@ -1,0 +1,40 @@
+/* Data-driven 12-column front page. This deliberately overrides the earlier decorative grids. */
+.paper-shell { max-width: 1440px; padding-left: clamp(2.5rem, 4.5vw, 4rem); padding-right: clamp(2.5rem, 4.5vw, 4rem); }
+#newspaper.edition-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px 32px; align-items: start; padding-top: 1.4rem; }
+#newspaper .lead-area { grid-column: 1 / -1; }
+#newspaper .main-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px 32px; grid-column: 1 / -1; }
+#newspaper .story { margin: 0; padding: 0 0 1.1rem; border-bottom: 1px solid var(--rule); min-width: 0; }
+#newspaper .story--lead { grid-column: span 12; border-top: 2px solid var(--ink); padding-top: 1rem; }
+#newspaper .story--feature { grid-column: span 6; }
+#newspaper .story--standard { grid-column: span 4; }
+#newspaper .story--brief { grid-column: span 3; }
+#newspaper .story .summary, #newspaper .story .dek { max-width: 42rem; }
+#newspaper .story--lead .headline { max-width: 18ch; }
+#newspaper .story--lead figure { max-width: 860px; }
+#newspaper .story--lead img { max-height: 490px; height: auto; object-fit: cover; }
+#newspaper .story img { height: auto; }
+#newspaper.no-sidebar .briefing-area { display: none; }
+#newspaper.has-sidebar .main-grid { grid-column: span 8; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+#newspaper.has-sidebar .main-grid .story--feature { grid-column: span 8; }
+#newspaper.has-sidebar .main-grid .story--standard { grid-column: span 4; }
+#newspaper.has-sidebar .briefing-area { grid-column: span 4; display: block; margin: 0; padding: 0 0 0 1.25rem; border-top: 2px solid var(--ink); border-left: 1px solid var(--rule); }
+#newspaper.has-sidebar .briefing-area h2 { margin: .55rem 0 .9rem; }
+#newspaper.has-sidebar .briefing-grid { display: block; }
+#newspaper.has-sidebar .briefing-grid .story { margin-bottom: 1rem; }
+#newspaper.has-sidebar .briefing-grid .story--brief { display: block; }
+#newspaper.has-sidebar .briefing-grid .story--brief .headline { font-size: 1.25rem; }
+@media (max-width: 960px) {
+  #newspaper.edition-grid { gap: 24px; }
+  #newspaper .main-grid { gap: 24px; }
+  #newspaper .story--lead { grid-column: span 8; }
+  #newspaper .story--feature, #newspaper .story--standard, #newspaper .story--brief { grid-column: span 4; }
+  #newspaper.has-sidebar .lead-area { grid-column: 1 / -1; }
+  #newspaper.has-sidebar .main-grid { grid-column: span 8; }
+}
+@media (max-width: 680px) {
+  .paper-shell { padding-left: 1rem; padding-right: 1rem; }
+  #newspaper.edition-grid, #newspaper .main-grid { display: block; padding-top: 1rem; }
+  #newspaper .story { margin-bottom: 28px; }
+  #newspaper.has-sidebar .main-grid, #newspaper.has-sidebar .briefing-area { display: block; padding-left: 0; border-left: 0; }
+  #newspaper.has-sidebar .briefing-area { border-top: 2px solid var(--ink); padding-top: .5rem; }
+}
