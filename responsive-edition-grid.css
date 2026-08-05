@@ -13,6 +13,11 @@
 #newspaper .story--lead figure { max-width: 860px; }
 #newspaper .story--lead img { max-height: 490px; height: auto; object-fit: cover; }
 #newspaper .story img { height: auto; }
+#newspaper .story--with-image figure { margin: 0 0 .7rem; }
+#newspaper .story--with-image figure img { width: 100%; display: block; object-fit: cover; }
+#newspaper .story--row-4.story--with-image figure img { aspect-ratio: 1.55; }
+#newspaper .story--row-3.story--with-image figure img { aspect-ratio: 1.85; }
+#newspaper .story--without-image { padding-top: .2rem; }
 #newspaper.no-sidebar .briefing-area { display: none; }
 #newspaper.has-sidebar .main-grid { grid-column: span 8; grid-template-columns: repeat(8, minmax(0, 1fr)); }
 #newspaper.has-sidebar .main-grid .story--feature { grid-column: span 8; }
