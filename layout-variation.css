@@ -1,0 +1,15 @@
+/* Editorial variation: deterministic by story data, so an edition stays stable. */
+@media (min-width: 801px) {
+  .main-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .main-grid .story { grid-column: span 4; }
+  .main-grid .story.major { grid-column: span 6; }
+  .main-grid .story.layout-wide { grid-column: span 8; }
+  .main-grid .story.layout-narrow { grid-column: span 3; }
+  .main-grid .story.layout-tall { grid-column: span 5; }
+  .main-grid .story.layout-offset { grid-column: 3 / span 6; }
+  .main-grid .story.layout-wide img { aspect-ratio: 2.1; }
+  .main-grid .story.layout-tall img { aspect-ratio: 1.15; }
+}
+@media (max-width: 800px) {
+  .main-grid .story.layout-offset { grid-column: auto; }
+}

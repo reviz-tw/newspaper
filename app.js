@@ -8,11 +8,18 @@ function escapeHTML(value=''){ const d=document.createElement('div'); d.textCont
 function validUrl(v){ try { const u=new URL(v); return ['http:','https:'].includes(u.protocol); } catch { return false; } }
 function formatDate(value){ try{return new Intl.DateTimeFormat('zh-TW',{dateStyle:'long',timeStyle:value?.includes('T')?'short':undefined}).format(new Date(value));}catch{return value||'—';} }
 function sourceLinks(sources=[]){return sources.map(s=>validUrl(s.url)?`<a href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(s.name||'原文')}</a>`:escapeHTML(s.name||'來源未提供')).join('、');}
+function editorialVariation(story){
+ const text=`${story.id||''}${story.summary||''}`;
+ const seed=[...text].reduce((n,char)=>((n*31)+char.charCodeAt(0))>>>0, story.summary?.length||0);
+ // Longer summaries earn more breathing room; the seed avoids a mechanical pattern.
+ if((story.summary?.length||0)>150) return seed%2?'layout-wide':'layout-tall';
+ return ['layout-narrow','layout-tall','layout-offset','layout-wide'][seed%4];
+}
 function storyMarkup(story, type='normal'){
  const img=validUrl(story.imageUrl)?`<figure><img src="${escapeHTML(story.imageUrl)}" alt="${escapeHTML(story.imageCaption||story.headline)}" loading="lazy">${story.imageCaption?`<figcaption class="image-caption">${escapeHTML(story.imageCaption)}</figcaption>`:''}</figure>`:'';
  const pers=(story.perspectives||[]).filter(p=>p.view).map(p=>`<li><strong>${escapeHTML(p.source||'觀點')}</strong>：${escapeHTML(p.view)} ${validUrl(p.url)?`<a href="${escapeHTML(p.url)}" target="_blank" rel="noopener noreferrer">原文</a>`:''}</li>`).join('');
  const details=pers?`<button class="perspective-toggle" aria-expanded="false">報導角度與來源</button><div class="perspectives" hidden><strong>不同報導角度</strong><ul>${pers}</ul></div>`:'';
- return `<article class="story ${type}" data-id="${escapeHTML(story.id)}">${img}<p class="section-label">${escapeHTML(story.section||'News')}</p><h2 class="headline">${escapeHTML(story.headline)}</h2>${story.dek?`<p class="dek">${escapeHTML(story.dek)}</p>`:''}<p class="summary">${escapeHTML(story.summary)}</p><p class="byline">來源：${sourceLinks(story.sources)}　${formatDate(story.publishedAt)}${STATUS[story.status]?` <span class="status">${STATUS[story.status]}</span>`:''}</p>${details}</article>`;
+ return `<article class="story ${type} ${type==='normal'||type==='major'?editorialVariation(story):''}" data-id="${escapeHTML(story.id)}">${img}<p class="section-label">${escapeHTML(story.section||'News')}</p><h2 class="headline">${escapeHTML(story.headline)}</h2>${story.dek?`<p class="dek">${escapeHTML(story.dek)}</p>`:''}<p class="summary">${escapeHTML(story.summary)}</p><p class="byline">來源：${sourceLinks(story.sources)}　${formatDate(story.publishedAt)}${STATUS[story.status]?` <span class="status">${STATUS[story.status]}</span>`:''}</p>${details}</article>`;
 }
 function render(data){
  currentEdition=data; const ed=data.edition, stories=[...data.stories].sort((a,b)=>b.importance-a.importance);
