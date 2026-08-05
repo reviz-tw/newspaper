@@ -23,6 +23,20 @@
 #newspaper.has-sidebar .briefing-grid .story { margin-bottom: 1rem; }
 #newspaper.has-sidebar .briefing-grid .story--brief { display: block; }
 #newspaper.has-sidebar .briefing-grid .story--brief .headline { font-size: 1.25rem; }
+/* Hard reset for the prior experimental layouts: never reserve a phantom left column. */
+@media (min-width: 961px) {
+  #newspaper.has-sidebar .main-grid { grid-column: 1 / span 8 !important; grid-auto-flow: row dense; }
+  #newspaper.has-sidebar .main-grid .story,
+  #newspaper.has-sidebar .main-grid .story:nth-child(3n+1),
+  #newspaper.has-sidebar .main-grid .story:nth-child(3n+2),
+  #newspaper.has-sidebar .main-grid .story:nth-child(3n) { grid-column: auto !important; border-left: 0; border-right: 0; padding-left: 0; padding-right: 0; }
+  #newspaper.has-sidebar .main-grid .story--feature { grid-column: span 8 !important; }
+  #newspaper.has-sidebar .main-grid .story--standard { grid-column: span 4 !important; }
+  #newspaper.no-sidebar .main-grid { grid-auto-flow: row dense; }
+  #newspaper.no-sidebar .main-grid .story--feature { grid-column: span 6 !important; }
+  #newspaper.no-sidebar .main-grid .story--standard { grid-column: span 4 !important; }
+  #newspaper.no-sidebar .main-grid .story--brief { grid-column: span 3 !important; }
+}
 @media (max-width: 960px) {
   #newspaper.edition-grid { gap: 24px; }
   #newspaper .main-grid { gap: 24px; }
